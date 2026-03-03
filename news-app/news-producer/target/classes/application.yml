@@ -1,0 +1,20 @@
+server:
+  port: 9080
+
+spring:
+  application:
+    name: producer-service
+  cloud:
+    stream:
+      binders:
+        local-solace:
+          type: solace
+          environment:
+            solace:
+              java:
+                host: tcp://${SOLACE_HOST:localhost}:${SOLACE_PORT:55556}
+                msgVpn: default
+                clientUsername: admin
+                clientPassword: admin
+                connectRetries: -1
+                reconnectRetries: -1

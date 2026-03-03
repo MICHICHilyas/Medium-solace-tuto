@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  solace:
+    image: solace/solace-pubsub-standard:10.6
+    container_name: solace
+    shm_size: 1g
+    ports:
+      - '8008:8008'    #Web transport
+      - '1883:1883'    #MQTT Default VPN
+      - '5672:5672'    #AMQP Default VPN
+      - '8000:8000'    #MQTT Default VPN over WebSockets
+      - '8080:8080'    #SEMP / PubSub+ Manager
+      - '9000:9000'    #REST Default VPN
+      - '55556:55555'  #SMF
+      - '2222:2222'    #SSH connection to CLI
+    environment:
+      - username_admin_globalaccesslevel=admin
+      - username_admin_password=admin
